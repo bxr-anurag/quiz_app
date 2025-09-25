@@ -2,11 +2,10 @@ package com.example.quizapp
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.quizapp.databinding.ActivityQuizBinding
-import com.google.firebase.firestore.ktx.firestore
-import com.google.firebase.ktx.Firebase
+import com.google.firebase.Firebase
+import com.google.firebase.firestore.firestore
 
 class QuizActivity : AppCompatActivity() {
     val db = Firebase.firestore
@@ -22,23 +21,22 @@ class QuizActivity : AppCompatActivity() {
         setContentView(binding.root)
         list = ArrayList<QuestionModel>()
 
-        Firebase.firestore.collection("quiz")
-            .get().addOnSuccessListener { doct ->
-                list.clear()
-                for (i in doct.documents) {
+        Firebase.firestore.collection("quiz").get().addOnSuccessListener { doct ->
+            list.clear()
+            for (i in doct.documents) {
 
-                    val questionModel = i.toObject(QuestionModel::class.java)
-                    list.add(questionModel!!)
-                }
-
-                binding.question.setText(list.get(0).question)
-                binding.option1.setText(list.get(0).option1)
-                binding.option2.setText(list.get(0).option2)
-                binding.option3.setText(list.get(0).option3)
-                binding.option4.setText(list.get(0).option4)
-
-
+                val questionModel = i.toObject(QuestionModel::class.java)
+                list.add(questionModel!!)
             }
+
+            binding.question.setText(list.get(0).question)
+            binding.option1.setText(list.get(0).option1)
+            binding.option2.setText(list.get(0).option2)
+            binding.option3.setText(list.get(0).option3)
+            binding.option4.setText(list.get(0).option4)
+
+
+        }
 
 //        list.add(QuestionModel("who is the PM of india", "modi", "rahul", "kejriwal", "anurag", "anurag"))
 //        list.add(QuestionModel("who is the PM of india", "keju", "rahul", "modi", "anurag", "anurag"))
@@ -74,11 +72,11 @@ class QuizActivity : AppCompatActivity() {
             startActivities(arrayOf(intent))
             finish()
         } else {//button click pr next question aye
-            binding.question.setText(list.get(count).question)
-            binding.option1.setText(list.get(count).option1)
-            binding.option2.setText(list.get(count).option2)
-            binding.option3.setText(list.get(count).option3)
-            binding.option4.setText(list.get(count).option4)
+            binding.question.text = list[count].question
+            binding.option1.text = list[count].option1
+            binding.option2.text = list[count].option2
+            binding.option3.text = list[count].option3
+            binding.option4.text = list[count].option4
         }
     }
 }
