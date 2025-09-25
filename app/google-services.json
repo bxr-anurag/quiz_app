@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "898951332708",
+    "project_id": "quiz-app-4c659",
+    "storage_bucket": "quiz-app-4c659.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:898951332708:android:c1304b6517880256c23071",
+        "android_client_info": {
+          "package_name": "com.example.quizapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCl2bEGgHCijkD0JNwJBAQ8KB14bDo2PK4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
